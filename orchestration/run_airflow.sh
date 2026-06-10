@@ -29,7 +29,12 @@ if [ ! -d "$PROJECT_DIR/.venv-airflow" ]; then
     "apache-airflow==${AIRFLOW_VERSION}" --constraint "$CONSTRAINTS"
 fi
 
+# `airflow standalone` spawns its webserver/scheduler/triggerer by invoking the
+# bare command `airflow`, so the venv's bin MUST be on PATH (not just called by
+# absolute path) or those child processes fail with FileNotFoundError.
+export PATH="$PROJECT_DIR/.venv-airflow/bin:$PATH"
+
 echo ">> AIRFLOW_HOME=$AIRFLOW_HOME"
 echo ">> DAGs from $AIRFLOW__CORE__DAGS_FOLDER"
 echo ">> Starting 'airflow standalone' — UI at http://localhost:8080"
-exec "$PROJECT_DIR/.venv-airflow/bin/airflow" standalone
+exec airflow standalone

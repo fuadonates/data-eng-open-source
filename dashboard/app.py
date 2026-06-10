@@ -50,7 +50,7 @@ fig = px.bar(
     orientation="h",
     labels={"renewables_share_pct": "Renewable share (%)", "country": ""},
 )
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 # --- Trend explorer ------------------------------------------------------
 st.subheader("Renewable share over time")
@@ -66,7 +66,7 @@ if picked:
         color="country",
         labels={"renewables_share_pct": "Renewable share (%)", "year": "Year"},
     )
-    st.plotly_chart(fig2, use_container_width=True)
+    st.plotly_chart(fig2, width="stretch")
 
 with st.expander("Leaderboard table"):
-    st.dataframe(latest, use_container_width=True)
+    st.dataframe(latest, width="stretch")
