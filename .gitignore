@@ -1,0 +1,35 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+.python-version.local
+
+# Data & lake artifacts
+data/raw/
+data/staging/
+*.duckdb
+*.duckdb.wal
+*.parquet
+warehouse/
+lake/
+
+# dbt / SQLMesh
+target/
+dbt_packages/
+logs/
+.sqlmesh/
+.user.yml
+
+# Dagster
+$DAGSTER_HOME/
+tmp_dagster*/
+.dagster/
+
+# Secrets
+.env
+.dlt/secrets.toml
+*.local.toml
+
+# OS / editor
+.DS_Store
+.ipynb_checkpoints/

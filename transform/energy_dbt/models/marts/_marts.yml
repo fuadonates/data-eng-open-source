@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: fct_renewable_share
+    description: "Renewable electricity share & generation mix per country-year."
+    columns:
+      - name: iso_code
+        tests: [not_null]
+      - name: year
+        tests: [not_null]
+      - name: renewables_share_pct
+        description: "Share of electricity from renewables (%), source or derived."
+
+  - name: mart_country_latest
+    description: "Latest year per country, ranked by renewable electricity share."
+    columns:
+      - name: iso_code
+        tests: [not_null, unique]
+      - name: renewable_rank
+        tests: [not_null]

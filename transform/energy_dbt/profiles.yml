@@ -1,0 +1,11 @@
+# dbt-duckdb profile. Points at the same DuckDB file that dlt writes to.
+# DUCKDB_PATH lets Airflow / CI override the location; the default resolves
+# relative to this dbt project (transform/energy_dbt/ -> ../../data/...).
+energy_dbt:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', '../../data/energy.duckdb') }}"
+      threads: 4
+      schema: main
