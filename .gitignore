@@ -1,5 +1,6 @@
 # Python / uv
 .venv/
+.venv-airflow/
 __pycache__/
 *.py[cod]
 .python-version.local
@@ -19,6 +20,9 @@ dbt_packages/
 logs/
 .sqlmesh/
 .user.yml
+
+# Airflow runtime (DB, logs, configs, generated admin password)
+orchestration/airflow_home/
 
 # Dagster
 $DAGSTER_HOME/
