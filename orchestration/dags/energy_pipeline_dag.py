@@ -29,8 +29,8 @@ default_args = {
 
 
 def _make(target: str) -> str:
-    # Use bash login so uv/PATH resolve the same way as an interactive shell.
-    return f"cd {PROJECT_DIR} && make {target}"
+    # Calls the make-free dispatcher so no system `make` is required.
+    return f"cd {PROJECT_DIR} && ./run.sh {target}"
 
 
 with DAG(

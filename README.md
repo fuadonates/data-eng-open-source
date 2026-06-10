@@ -34,17 +34,17 @@ runs **locally under `uv`, no Docker required**.
 ## Quickstart
 
 ```bash
-make setup        # uv sync — install the core data stack
-make pipeline     # ingest -> transform -> test  (full run)
-make dashboard    # launch the Streamlit dashboard at localhost:8501
+./run.sh setup      # uv sync — install the core data stack
+./run.sh pipeline   # ingest -> transform -> test  (full run)
+./run.sh dashboard  # Streamlit dashboard at localhost:8501
 ```
 
 Or step by step:
 
 ```bash
-make ingest       # dlt: OWID CSV -> DuckDB schema `raw`
-make transform    # dbt: staging views + marts tables
-make test         # dbt data tests
+./run.sh ingest     # dlt: OWID CSV -> DuckDB schema `raw`
+./run.sh transform  # dbt: staging views + marts tables
+./run.sh test       # dbt data tests
 ```
 
 ## Layout
@@ -69,11 +69,14 @@ data/             energy.duckdb + raw cache (gitignored)
 ## Orchestration
 
 Airflow is kept in a **separate venv** because its dependency constraints
-conflict with dlt/dbt. Its tasks shell out to the `make` targets, which run in
-the project venv. See [orchestration/README.md](orchestration/README.md).
+conflict with dlt/dbt. Its tasks shell out to the `./run.sh` targets, which run
+in the project venv. See [orchestration/README.md](orchestration/README.md).
+
+> No `make` required — `./run.sh <target>` is the primary entry point. A
+> `Makefile` with identical targets is provided for those who have `make`.
 
 ```bash
-make airflow      # first run installs Airflow; then opens UI at localhost:8080
+./run.sh airflow    # first run installs Airflow; then opens UI at localhost:8080
 ```
 
 ## How this maps to Microsoft Fabric
